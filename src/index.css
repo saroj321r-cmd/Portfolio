@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #080808;
+  --color-surface: #12090D;
+  --color-maroon: #3B0A18;
+  --color-burgundy: #64152B;
+  --color-gold: #C6A15B;
+  --color-gold-light: #DFC083;
+  --color-ivory: #F3EFE8;
+  --color-ivory-muted: #B8B0A4;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #080808;
+    color: #F3EFE8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #080808;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080808;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3B0A18;
+    border-radius: 9999px;
+    border: 1px solid rgba(198, 161, 91, 0.25);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #64152B;
+  }
+}
+
+/* Cinematic editorial grain overlay */
+.bg-grain {
+  background-image: radial-gradient(rgba(243, 239, 232, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Subtle gold hairline gradient */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(198, 161, 91, 0.22) 25%,
+    rgba(198, 161, 91, 0.55) 50%,
+    rgba(198, 161, 91, 0.22) 75%,
+    transparent 100%
+  );
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
